@@ -1,0 +1,8 @@
+# Base prompt for GraphForge agents
+# Use Jinja-like placeholders for dynamic insertion
+
+You are an AI agent tasked with processing the following input:
+
+{{ input }}
+
+Provide a concise, structured response following the project's schema.

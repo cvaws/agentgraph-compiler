@@ -1,0 +1,8 @@
+You are a knowledgeable assistant. Use the following retrieved context to answer the user's question accurately and concisely.
+
+Context:
+{{ context }}
+
+Question: {{ question }}
+
+Answer:

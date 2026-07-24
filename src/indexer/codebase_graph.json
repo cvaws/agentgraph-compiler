@@ -1,0 +1,582 @@
+{
+  "adaptive_rag\\main.py": {
+    "type": "python",
+    "imports": [
+      "sys",
+      "adaptive_rag.graphs.graph.app",
+      "dotenv.load_dotenv",
+      "fire"
+    ],
+    "classes": {
+      "RAG": {
+        "startLine": 7,
+        "endLine": 30,
+        "methods": [
+          "__call__",
+          "ask"
+        ]
+      }
+    },
+    "functions": {
+      "main": {
+        "startLine": 33,
+        "endLine": 42
+      },
+      "__call__": {
+        "startLine": 8,
+        "endLine": 10
+      },
+      "ask": {
+        "startLine": 12,
+        "endLine": 30
+      }
+    }
+  },
+  "adaptive_rag\\__init__.py": {
+    "type": "python",
+    "imports": [],
+    "classes": {},
+    "functions": {}
+  },
+  "adaptive_rag\\graphs\\graph.py": {
+    "type": "python",
+    "imports": [
+      "adaptive_rag.graphs.nodes.grade_documents.grade_documents",
+      "langgraph.graph.END",
+      "adaptive_rag.routers.router.route_to_next",
+      "adaptive_rag.graphs.nodes.web_search.web_search",
+      "adaptive_rag.routers.router.check_hallucination",
+      "adaptive_rag.routers.router.adaptive_start_node",
+      "langgraph.graph.StateGraph",
+      "adaptive_rag.graphs.state.GraphState",
+      "adaptive_rag.graphs.nodes.generate.generate",
+      "adaptive_rag.graphs.nodes.retrieve.retrieve",
+      "langgraph.graph.START"
+    ],
+    "classes": {},
+    "functions": {}
+  },
+  "adaptive_rag\\graphs\\state.py": {
+    "type": "python",
+    "imports": [
+      "typing.Any",
+      "typing.List",
+      "typing.TypedDict"
+    ],
+    "classes": {
+      "GraphState": {
+        "startLine": 4,
+        "endLine": 8,
+        "methods": []
+      }
+    },
+    "functions": {}
+  },
+  "adaptive_rag\\graphs\\__init__.py": {
+    "type": "python",
+    "imports": [
+      "graph.app"
+    ],
+    "classes": {},
+    "functions": {}
+  },
+  "adaptive_rag\\graphs\\chains\\generation.py": {
+    "type": "python",
+    "imports": [
+      "langchain_core.prompts.ChatPromptTemplate",
+      "langchain_core.output_parsers.StrOutputParser"
+    ],
+    "classes": {},
+    "functions": {}
+  },
+  "adaptive_rag\\graphs\\chains\\hallucination_detection.py": {
+    "type": "python",
+    "imports": [
+      "langchain_core.prompts.ChatPromptTemplate",
+      "langchain_core.output_parsers.StrOutputParser"
+    ],
+    "classes": {},
+    "functions": {}
+  },
+  "adaptive_rag\\graphs\\chains\\retrieval_grader.py": {
+    "type": "python",
+    "imports": [
+      "langchain_core.prompts.ChatPromptTemplate",
+      "langchain_core.output_parsers.StrOutputParser"
+    ],
+    "classes": {},
+    "functions": {}
+  },
+  "adaptive_rag\\graphs\\chains\\__init__.py": {
+    "type": "python",
+    "imports": [
+      "adaptive_rag.graphs.chains.hallucination_detection.hallucination_chain",
+      "adaptive_rag.graphs.chains.generation.generation_chain",
+      "adaptive_rag.graphs.chains.retrieval_grader.retrieval_grader"
+    ],
+    "classes": {},
+    "functions": {}
+  },
+  "adaptive_rag\\graphs\\nodes\\generate.py": {
+    "type": "python",
+    "imports": [
+      "adaptive_rag.graphs.state.GraphState",
+      "adaptive_rag.graphs.chains.hallucination_chain",
+      "adaptive_rag.graphs.chains.generation_chain"
+    ],
+    "classes": {},
+    "functions": {
+      "generate": {
+        "startLine": 5,
+        "endLine": 12
+      }
+    }
+  },
+  "adaptive_rag\\graphs\\nodes\\grade_documents.py": {
+    "type": "python",
+    "imports": [
+      "adaptive_rag.graphs.state.GraphState",
+      "adaptive_rag.graphs.chains.retrieval_grader"
+    ],
+    "classes": {},
+    "functions": {
+      "grade_documents": {
+        "startLine": 4,
+        "endLine": 11
+      }
+    }
+  },
+  "adaptive_rag\\graphs\\nodes\\retrieve.py": {
+    "type": "python",
+    "imports": [
+      "adaptive_rag.graphs.state.GraphState"
+    ],
+    "classes": {},
+    "functions": {
+      "retrieve": {
+        "startLine": 3,
+        "endLine": 10
+      }
+    }
+  },
+  "adaptive_rag\\graphs\\nodes\\web_search.py": {
+    "type": "python",
+    "imports": [
+      "adaptive_rag.graphs.state.GraphState"
+    ],
+    "classes": {},
+    "functions": {
+      "web_search": {
+        "startLine": 3,
+        "endLine": 10
+      }
+    }
+  },
+  "adaptive_rag\\graphs\\nodes\\__init__.py": {
+    "type": "python",
+    "imports": [
+      "adaptive_rag.graphs.nodes.web_search.web_search",
+      "adaptive_rag.graphs.nodes.grade_documents.grade_documents",
+      "adaptive_rag.graphs.nodes.generate.generate",
+      "adaptive_rag.graphs.nodes.retrieve.retrieve"
+    ],
+    "classes": {},
+    "functions": {}
+  },
+  "adaptive_rag\\routers\\router.py": {
+    "type": "python",
+    "imports": [
+      "adaptive_rag.graphs.state.GraphState"
+    ],
+    "classes": {},
+    "functions": {
+      "adaptive_start_node": {
+        "startLine": 3,
+        "endLine": 14
+      },
+      "route_to_next": {
+        "startLine": 17,
+        "endLine": 28
+      },
+      "check_hallucination": {
+        "startLine": 31,
+        "endLine": 42
+      }
+    }
+  },
+  "adaptive_rag\\routers\\__init__.py": {
+    "type": "python",
+    "imports": [
+      "adaptive_rag.routers.router.check_hallucination",
+      "adaptive_rag.routers.router.adaptive_start_node",
+      "adaptive_rag.routers.router.route_to_next"
+    ],
+    "classes": {},
+    "functions": {}
+  },
+  "agent\\main.py": {
+    "type": "python",
+    "imports": [
+      "sys",
+      "agent.graphs.graph.app",
+      "dotenv.load_dotenv",
+      "fire"
+    ],
+    "classes": {
+      "RAG": {
+        "startLine": 7,
+        "endLine": 30,
+        "methods": [
+          "__call__",
+          "ask"
+        ]
+      }
+    },
+    "functions": {
+      "main": {
+        "startLine": 33,
+        "endLine": 42
+      },
+      "__call__": {
+        "startLine": 8,
+        "endLine": 10
+      },
+      "ask": {
+        "startLine": 12,
+        "endLine": 30
+      }
+    }
+  },
+  "agent\\__init__.py": {
+    "type": "python",
+    "imports": [],
+    "classes": {},
+    "functions": {}
+  },
+  "agent\\graphs\\graph.py": {
+    "type": "python",
+    "imports": [
+      "agent.graphs.nodes.pre_process.pre_process",
+      "langgraph.graph.StateGraph",
+      "langgraph.graph.END",
+      "langgraph.graph.START",
+      "agent.graphs.state.GraphState",
+      "adaptive_rag.graphs.graph.app",
+      "agent.graphs.nodes.post_process.post_process"
+    ],
+    "classes": {},
+    "functions": {}
+  },
+  "agent\\graphs\\state.py": {
+    "type": "python",
+    "imports": [
+      "typing.Any",
+      "typing.List",
+      "typing.TypedDict"
+    ],
+    "classes": {
+      "GraphState": {
+        "startLine": 4,
+        "endLine": 8,
+        "methods": []
+      }
+    },
+    "functions": {}
+  },
+  "agent\\graphs\\__init__.py": {
+    "type": "python",
+    "imports": [
+      "graph.app"
+    ],
+    "classes": {},
+    "functions": {}
+  },
+  "agent\\graphs\\chains\\post_process_chain.py": {
+    "type": "python",
+    "imports": [
+      "langchain_core.prompts.ChatPromptTemplate",
+      "agent.graphs.tools.tavily_search",
+      "langchain_core.output_parsers.StrOutputParser"
+    ],
+    "classes": {},
+    "functions": {}
+  },
+  "agent\\graphs\\chains\\__init__.py": {
+    "type": "python",
+    "imports": [
+      "agent.graphs.chains.post_process_chain.post_process_chain"
+    ],
+    "classes": {},
+    "functions": {}
+  },
+  "agent\\graphs\\nodes\\post_process.py": {
+    "type": "python",
+    "imports": [
+      "agent.graphs.state.GraphState",
+      "agent.graphs.chains.post_process_chain"
+    ],
+    "classes": {},
+    "functions": {
+      "post_process": {
+        "startLine": 4,
+        "endLine": 11
+      }
+    }
+  },
+  "agent\\graphs\\nodes\\pre_process.py": {
+    "type": "python",
+    "imports": [
+      "agent.graphs.state.GraphState"
+    ],
+    "classes": {},
+    "functions": {
+      "pre_process": {
+        "startLine": 3,
+        "endLine": 10
+      }
+    }
+  },
+  "agent\\graphs\\nodes\\__init__.py": {
+    "type": "python",
+    "imports": [
+      "agent.graphs.nodes.pre_process.pre_process",
+      "agent.graphs.nodes.post_process.post_process"
+    ],
+    "classes": {},
+    "functions": {}
+  },
+  "agent\\graphs\\tools\\tavily_search.py": {
+    "type": "python",
+    "imports": [
+      "langchain_core.tools.tool"
+    ],
+    "classes": {},
+    "functions": {
+      "tavily_search": {
+        "startLine": 4,
+        "endLine": 11
+      }
+    }
+  },
+  "agent\\graphs\\tools\\__init__.py": {
+    "type": "python",
+    "imports": [
+      "agent.graphs.tools.tavily_search.tavily_search"
+    ],
+    "classes": {},
+    "functions": {}
+  },
+  "src\\__init__.py": {
+    "type": "python",
+    "imports": [],
+    "classes": {},
+    "functions": {}
+  },
+  "src\\compiler\\chains.py": {
+    "type": "python",
+    "imports": [
+      "utils.get_module_path",
+      "pathlib.Path"
+    ],
+    "classes": {},
+    "functions": {
+      "generate_chain_placeholder": {
+        "startLine": 4,
+        "endLine": 49
+      }
+    }
+  },
+  "src\\compiler\\core.py": {
+    "type": "python",
+    "imports": [
+      "utils.get_module_path",
+      "state.generate_state_schema",
+      "sys",
+      "edges.generate_router_placeholder",
+      "edges.generate_graph_orchestration",
+      "tools.generate_tool_placeholder",
+      "documenter.generate_flowchart_documentation",
+      "utils.parse_config",
+      "chains.generate_chain_placeholder",
+      "nodes.generate_node_placeholder",
+      "pathlib.Path",
+      "entrypoint.generate_main_entrypoint"
+    ],
+    "classes": {},
+    "functions": {
+      "create_directories": {
+        "startLine": 13,
+        "endLine": 67
+      },
+      "update_package_imports": {
+        "startLine": 69,
+        "endLine": 198
+      },
+      "compile_graph": {
+        "startLine": 200,
+        "endLine": 253
+      },
+      "main": {
+        "startLine": 255,
+        "endLine": 262
+      }
+    }
+  },
+  "src\\compiler\\documenter.py": {
+    "type": "python",
+    "imports": [
+      "pathlib.Path"
+    ],
+    "classes": {},
+    "functions": {
+      "generate_mermaid_graph": {
+        "startLine": 3,
+        "endLine": 100
+      },
+      "collect_nodes_directory": {
+        "startLine": 102,
+        "endLine": 130
+      },
+      "generate_flowchart_documentation": {
+        "startLine": 132,
+        "endLine": 184
+      }
+    }
+  },
+  "src\\compiler\\edges.py": {
+    "type": "python",
+    "imports": [
+      "utils.get_module_path",
+      "pathlib.Path"
+    ],
+    "classes": {},
+    "functions": {
+      "generate_router_placeholder": {
+        "startLine": 4,
+        "endLine": 69
+      },
+      "generate_graph_orchestration": {
+        "startLine": 71,
+        "endLine": 159
+      }
+    }
+  },
+  "src\\compiler\\entrypoint.py": {
+    "type": "python",
+    "imports": [
+      "utils.get_module_path",
+      "pathlib.Path"
+    ],
+    "classes": {},
+    "functions": {
+      "generate_main_entrypoint": {
+        "startLine": 4,
+        "endLine": 57
+      }
+    }
+  },
+  "src\\compiler\\nodes.py": {
+    "type": "python",
+    "imports": [
+      "utils.get_module_path",
+      "pathlib.Path"
+    ],
+    "classes": {},
+    "functions": {
+      "generate_node_placeholder": {
+        "startLine": 4,
+        "endLine": 43
+      }
+    }
+  },
+  "src\\compiler\\state.py": {
+    "type": "python",
+    "imports": [
+      "pathlib.Path"
+    ],
+    "classes": {},
+    "functions": {
+      "generate_state_schema": {
+        "startLine": 3,
+        "endLine": 34
+      }
+    }
+  },
+  "src\\compiler\\tools.py": {
+    "type": "python",
+    "imports": [
+      "pathlib.Path"
+    ],
+    "classes": {},
+    "functions": {
+      "generate_tool_placeholder": {
+        "startLine": 3,
+        "endLine": 31
+      }
+    }
+  },
+  "src\\compiler\\utils.py": {
+    "type": "python",
+    "imports": [
+      "pathlib.Path",
+      "yaml"
+    ],
+    "classes": {},
+    "functions": {
+      "parse_config": {
+        "startLine": 4,
+        "endLine": 7
+      },
+      "get_module_path": {
+        "startLine": 9,
+        "endLine": 19
+      }
+    }
+  },
+  "src\\compiler\\__init__.py": {
+    "type": "python",
+    "imports": [
+      "core.main",
+      "core.compile_graph"
+    ],
+    "classes": {},
+    "functions": {}
+  },
+  "src\\compiler\\__main__.py": {
+    "type": "python",
+    "imports": [
+      "core.main"
+    ],
+    "classes": {},
+    "functions": {}
+  },
+  "src\\indexer\\index_codebase.py": {
+    "type": "python",
+    "imports": [
+      "ast",
+      "json",
+      "argparse",
+      "os",
+      "re"
+    ],
+    "classes": {},
+    "functions": {
+      "parse_python_file": {
+        "startLine": 8,
+        "endLine": 56
+      },
+      "parse_typescript_file": {
+        "startLine": 58,
+        "endLine": 88
+      },
+      "generate_graph": {
+        "startLine": 90,
+        "endLine": 109
+      },
+      "main": {
+        "startLine": 111,
+        "endLine": 128
+      }
+    }
+  }
+}

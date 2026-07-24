@@ -1,0 +1,77 @@
+[project]
+name = "agentgraph-compiler"
+version = "0.2.3"
+description = "Compile structured YAML configurations into production-grade LangGraph multi-agent architectures."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+keywords = ["langgraph", "langchain", "multi-agent", "ai", "llm", "compiler", "yaml"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "langchain>=0.3.0",
+    "langchain-community>=0.3.0",
+    "langchain-core>=0.3.0",
+    "langchain-anthropic>=0.3.0",
+    "langchain-groq>=0.2.0",
+    "langchain-ollama>=0.2.0",
+    "langchain-openai>=0.2.0",
+    "langchain-qdrant>=0.1.0",
+    "langchain-tavily>=0.1.0",
+    "langgraph>=0.2.0",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+pinecone = ["langchain-pinecone>=0.2.0"]
+qdrant = ["qdrant-client>=1.7.0", "langchain-qdrant>=0.1.0"]
+tavily = ["tavily-python>=0.3.0", "langchain-tavily>=0.1.0"]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.23.0",
+    "black>=24.0.0",
+    "isort>=5.13.0",
+    "ruff>=0.3.0",
+    "build>=1.0.0",
+    "twine>=5.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/cvaws/agentgraph-compiler"
+Repository = "https://github.com/cvaws/agentgraph-compiler"
+"Bug Tracker" = "https://github.com/cvaws/agentgraph-compiler/issues"
+Documentation = "https://github.com/cvaws/agentgraph-compiler/blob/main/WIKI.md"
+
+[project.scripts]
+forge = "compiler.entrypoint:main"
+
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+# Include prompt templates bundled with the compiler package
+"compiler" = ["templates/*.prompt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]

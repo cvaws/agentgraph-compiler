@@ -1,0 +1,85 @@
+version: "1.0"
+
+# ─────────────────────────────────────────────────
+# Simple Adaptive RAG — Single Agent Example
+# ─────────────────────────────────────────────────
+# Run:  uv run forge compile examples/simple_rag/agent.yaml
+#       uv run python simple_rag_agent/main.py "What is self-RAG?"
+
+graph:
+  source_dir: "simple_rag_agent"
+  state_type: typeddict              # LangGraph-native TypedDict state
+  state_schema: "graphs.state.RAGState"
+  state_fields:
+    question: "str"
+    generation: "str"
+    web_search: "bool"
+    documents: "List[str]"
+  memory:
+    type: in_memory                  # stateful across turns in the same session
+
+nodes:
+  retrieve:
+    module: "graphs.nodes.retrieve"
+    function: "retrieve"
+    description: "Pulls relevant document chunks from Qdrant vector store."
+
+  grade_documents:
+    module: "graphs.nodes.grade_documents"
+    function: "grade_documents"
+    chains: ["retrieval_grader"]
+    description: "Filters retrieved chunks and flags irrelevant results for web search."
+
+  web_search:
+    module: "graphs.nodes.web_search"
+    function: "web_search"
+    description: "Queries Tavily for supplementary web snippets."
+
+  generate:
+    module: "graphs.nodes.generate"
+    function: "generate"
+    chains: ["generation_chain"]
+    description: "Synthesizes final answer from retrieved context."
+
+chains:
+  retrieval_grader:
+    module: "graphs.chains.retrieval_grader"
+    runnable: "retrieval_grader"
+    provider: openai
+    llm: gpt-4o-mini
+    temperature: 0.0
+    description: "Binary relevance grader: returns 'yes' or 'no'."
+
+  generation_chain:
+    module: "graphs.chains.generation_chain"
+    runnable: "generation_chain"
+    provider: openai
+    llm: gpt-4o
+    temperature: 0.2
+    description: "RAG generation chain — synthesizes answer from context docs."
+
+edges:
+  - type: standard
+    start: START
+    end: retrieve
+
+  - type: standard
+    start: retrieve
+    end: grade_documents
+
+  - type: conditional
+    start: grade_documents
+    router:
+      module: "routers.router"
+      function: "route_after_grading"
+    mappings:
+      web_search: web_search
+      generate: generate
+
+  - type: standard
+    start: web_search
+    end: generate
+
+  - type: standard
+    start: generate
+    end: END

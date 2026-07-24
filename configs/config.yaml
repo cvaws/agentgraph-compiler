@@ -1,0 +1,47 @@
+ingestion:
+  urls:
+    - "https://lilianweng.github.io/posts/2023-06-23-agent/"
+    - "https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/"
+    - "https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/"
+
+vector_store:
+  name: qdrant
+  url: "http://localhost:6333"
+  api_key: ""
+  prefer_grpc: false
+  collection: "agent"
+  collection_size: 768
+
+prompts:
+  system_message: "You are a helpful assistant, that can use tools to answer questions."
+  user_message: "{question}"
+  retrieval_grader:
+    system: |
+      You are a grader assessing relevance of a retrieved document to a user question.
+      If the document contains keyword(s) or semantic meaning related to the user question, grade it as relevant.
+      Give a binary score True or False to indicate whether the document is relevant to the question.
+    human: |
+      Retrieved document: 
+
+      {document} 
+
+      User question: {question}
+  generation:
+    system: |
+      You are an assistant for question-answering tasks. Use the following pieces of retrieved context to answer the question. If you don't know the answer, just say that you don't know. Use three sentences maximum and keep the answer concise.
+    human: |
+      Question: {question} 
+
+      Context: {context} 
+
+      Answer:
+
+models:
+  chat:
+    name: gemma4:26b
+    temperature: 0.5
+  embedding:
+    name: embeddinggemma:latest
+    provider: ollama
+    dimensions: 768
+  

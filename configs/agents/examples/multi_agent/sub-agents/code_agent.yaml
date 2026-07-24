@@ -1,0 +1,80 @@
+version: "1.0"
+
+graph:
+  source_dir: "code_agent"
+  state_type: typeddict
+  state_schema: "graphs.state.CodeAgentState"
+  state_fields:
+    task: "str"
+    plan: "str"
+    code: "str"
+    test_results: "str"
+    error: "str"
+    iteration: "int"
+
+nodes:
+  plan:
+    module: "graphs.nodes.plan"
+    function: "plan"
+    chains: ["planning_chain"]
+    description: "Decomposes the coding task into a step-by-step plan."
+
+  write_code:
+    module: "graphs.nodes.write_code"
+    function: "write_code"
+    chains: ["code_generation_chain"]
+    description: "Generates Python code implementing the plan."
+
+  run_tests:
+    module: "graphs.nodes.run_tests"
+    function: "run_tests"
+    description: "Runs the generated code and captures test output."
+
+  fix_errors:
+    module: "graphs.nodes.fix_errors"
+    function: "fix_errors"
+    chains: ["code_generation_chain"]
+    description: "Fixes code based on test failure output."
+
+chains:
+  planning_chain:
+    module: "graphs.chains.planning_chain"
+    runnable: "planning_chain"
+    provider: openai
+    llm: gpt-4o
+    temperature: 0.2
+    description: "Converts task description into ordered implementation steps."
+
+  code_generation_chain:
+    module: "graphs.chains.code_generation_chain"
+    runnable: "code_generation_chain"
+    provider: openai
+    llm: gpt-4o
+    temperature: 0.1
+    description: "Generates or fixes Python code."
+
+edges:
+  - type: standard
+    start: START
+    end: plan
+
+  - type: standard
+    start: plan
+    end: write_code
+
+  - type: standard
+    start: write_code
+    end: run_tests
+
+  - type: conditional
+    start: run_tests
+    router:
+      module: "routers.router"
+      function: "check_tests"
+    mappings:
+      fix: fix_errors
+      end: END
+
+  - type: standard
+    start: fix_errors
+    end: run_tests

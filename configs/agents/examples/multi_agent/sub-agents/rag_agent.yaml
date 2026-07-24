@@ -1,0 +1,44 @@
+version: "1.0"
+
+graph:
+  source_dir: "rag_agent"
+  state_type: typeddict
+  state_schema: "graphs.state.RAGState"
+  state_fields:
+    question: "str"
+    generation: "str"
+    documents: "List[str]"
+
+nodes:
+  retrieve:
+    module: "graphs.nodes.retrieve"
+    function: "retrieve"
+    description: "Pulls relevant document chunks from vector store."
+
+  generate:
+    module: "graphs.nodes.generate"
+    function: "generate"
+    chains: ["generation_chain"]
+    description: "Generates an answer from retrieved context."
+
+chains:
+  generation_chain:
+    module: "graphs.chains.generation_chain"
+    runnable: "generation_chain"
+    provider: openai
+    llm: gpt-4o
+    temperature: 0.2
+    description: "RAG generation chain."
+
+edges:
+  - type: standard
+    start: START
+    end: retrieve
+
+  - type: standard
+    start: retrieve
+    end: generate
+
+  - type: standard
+    start: generate
+    end: END

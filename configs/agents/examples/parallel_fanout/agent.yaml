@@ -1,0 +1,74 @@
+version: "1.0"
+
+# ─────────────────────────────────────────────────
+# Parallel Fan-Out Agent (Send API)
+# ─────────────────────────────────────────────────
+# Demonstrates:
+#   - fan_out edge type using langgraph.types.Send
+#   - Coordinator → parallel workers → aggregator pattern
+#   - One coordinator dispatches each task to a worker simultaneously
+#
+# Run:  uv run forge compile configs/agents/examples/parallel_fanout/agent.yaml
+#       uv run python parallel_fanout/main.py "Analyse Apple, Google, and Microsoft Q3 results"
+
+graph:
+  source_dir: "parallel_fanout"
+  state_type: typeddict
+  state_schema: "graphs.state.FanOutState"
+  state_fields:
+    query: "str"
+    tasks: "List[str]"        # coordinator fills this list; fan_out iterates over it
+    results: "List[str]"      # each worker appends its result
+    final_report: "str"
+
+nodes:
+  coordinator:
+    module: "graphs.nodes.coordinator"
+    function: "coordinator"
+    description: "Decomposes the query into parallel sub-tasks and populates state['tasks']."
+
+  worker:
+    module: "graphs.nodes.worker"
+    function: "worker"
+    chains: ["worker_chain"]
+    description: "Processes a single task item. Runs in parallel for each item in tasks."
+
+  aggregator:
+    module: "graphs.nodes.aggregator"
+    function: "aggregator"
+    chains: ["aggregator_chain"]
+    description: "Merges all worker results into a cohesive final report."
+
+chains:
+  worker_chain:
+    module: "graphs.chains.worker_chain"
+    runnable: "worker_chain"
+    provider: openai
+    llm: gpt-4o-mini
+    temperature: 0.2
+    description: "Per-task analysis chain — runs concurrently across all workers."
+
+  aggregator_chain:
+    module: "graphs.chains.aggregator_chain"
+    runnable: "aggregator_chain"
+    provider: openai
+    llm: gpt-4o
+    temperature: 0.3
+    description: "Combines parallel results into a structured final report."
+
+edges:
+  - type: standard
+    start: START
+    end: coordinator
+
+  # Fan-out: sends each item in state['tasks'] to 'worker' simultaneously via Send API
+  - type: fan_out
+    start: coordinator
+    target: worker        # node receiving each dispatched Send
+    field: tasks          # state field to iterate over (List[str])
+    key: task             # key name inside each Send payload
+    end: aggregator       # convergence node after all workers complete
+
+  - type: standard
+    start: aggregator
+    end: END

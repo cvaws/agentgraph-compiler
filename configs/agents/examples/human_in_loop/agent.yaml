@@ -1,0 +1,90 @@
+version: "1.0"
+
+# ─────────────────────────────────────────────────
+# Human-in-the-Loop Agent
+# ─────────────────────────────────────────────────
+# Demonstrates:
+#   - interrupt_before: true — graph pauses before a node for human review
+#   - Human review node stub (awaiting approval/edit)
+#   - SQLite checkpointing (required for stateful interrupt/resume)
+#   - Resuming after interrupt: app.invoke(None, config=...) or app.update_state(...)
+#
+# Run:  uv run forge compile configs/agents/examples/human_in_loop/agent.yaml
+#       uv run python human_in_loop/main.py "Draft a press release about our Q3 results"
+
+graph:
+  source_dir: "human_in_loop"
+  state_type: typeddict
+  state_schema: "graphs.state.ReviewState"
+  state_fields:
+    messages: "List[BaseMessage]"
+    draft: "str"              # LLM-generated content awaiting human review
+    feedback: "str"           # Human-provided feedback or edits
+    approved: "bool"          # Set to True by human reviewer to continue
+    final: "str"              # Post-approval final output
+  memory:
+    type: sqlite              # Required — interrupt/resume needs a persistent checkpointer
+    db_path: ".checkpoints/human_in_loop.db"
+
+nodes:
+  drafter:
+    module: "graphs.nodes.drafter"
+    function: "drafter"
+    chains: ["draft_chain"]
+    description: "Generates an initial draft based on the user request."
+
+  human_review:
+    module: "graphs.nodes.human_review"
+    function: "human_review"
+    description: >
+      Pause point for human review. 
+      Resume by calling: app.invoke(None, config=thread_config)
+      To inject feedback: app.update_state(config, {'feedback': '...', 'approved': True})
+
+  revise:
+    module: "graphs.nodes.revise"
+    function: "revise"
+    chains: ["draft_chain"]
+    description: "Incorporates human feedback and produces a revised draft."
+
+  finalise:
+    module: "graphs.nodes.finalise"
+    function: "finalise"
+    description: "Formats and outputs the approved final document."
+
+chains:
+  draft_chain:
+    module: "graphs.chains.draft_chain"
+    runnable: "draft_chain"
+    provider: openai
+    llm: gpt-4o
+    temperature: 0.7
+    description: "Content generation chain for drafting and revising."
+
+edges:
+  - type: standard
+    start: START
+    end: drafter
+
+  # Graph pauses HERE before human_review — human must resume the thread
+  - type: standard
+    start: drafter
+    end: human_review
+    interrupt_before: true
+
+  - type: conditional
+    start: human_review
+    router:
+      module: "routers.router"
+      function: "check_approval"
+    mappings:
+      approved: finalise      # Human approved → finalise
+      revise: revise          # Human requested changes → revise
+
+  - type: standard
+    start: revise
+    end: human_review         # Loop back for another review round
+
+  - type: standard
+    start: finalise
+    end: END

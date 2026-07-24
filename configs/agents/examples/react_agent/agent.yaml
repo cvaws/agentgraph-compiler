@@ -1,0 +1,70 @@
+version: "1.0"
+
+# ─────────────────────────────────────────────────
+# ReAct Agent with Tool Loop
+# ─────────────────────────────────────────────────
+# Demonstrates:
+#   - LLM node ↔ ToolNode loop (ReAct pattern)
+#   - tool_loop edge type
+#   - MCP tool client stub (source: mcp)
+#   - Standard LangChain tools (web_search)
+#   - TypedDict state with add_messages
+#
+# Run:  uv run forge compile configs/agents/examples/react_agent/agent.yaml
+#       uv run python react_agent/main.py "What is the current price of Bitcoin?"
+
+graph:
+  source_dir: "react_agent"
+  state_type: typeddict
+  state_schema: "graphs.state.AgentState"
+  state_fields:
+    messages: "List[BaseMessage]"     # add_messages reducer auto-applied
+    tool_calls: "List[str]"           # pending tool call tracking
+  memory:
+    type: in_memory
+
+nodes:
+  llm_agent:
+    module: "graphs.nodes.llm_agent"
+    function: "llm_agent"
+    chains: ["agent_chain"]
+    description: "ReAct LLM agent — reasons and decides which tool to call next."
+
+tools:
+  web_search:
+    module: "graphs.tools.web_search"
+    function: "web_search"
+    description: "Searches the web via Tavily for up-to-date information."
+
+  calculator:
+    module: "graphs.tools.calculator"
+    function: "calculator"
+    description: "Evaluates mathematical expressions safely."
+
+  knowledge_base:
+    module: "graphs.tools.knowledge_base"
+    function: "knowledge_base"
+    source: mcp
+    server_url: "http://localhost:8000/mcp"
+    description: "Queries internal knowledge base via MCP server."
+
+chains:
+  agent_chain:
+    module: "graphs.chains.agent_chain"
+    runnable: "agent_chain"
+    provider: openai
+    llm: gpt-4o
+    temperature: 0.0
+    tools: [web_search, calculator, knowledge_base]
+    description: "LLM chain with tool binding — drives ReAct decision loop."
+
+edges:
+  - type: standard
+    start: START
+    end: llm_agent
+
+  # Tool loop: llm_agent ↔ tools (continues until no tool calls remain)
+  - type: tool_loop
+    start: llm_agent
+    tool_node: tools
+    end: END

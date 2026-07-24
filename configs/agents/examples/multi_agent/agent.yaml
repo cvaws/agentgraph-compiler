@@ -1,0 +1,77 @@
+version: "1.0"
+
+# ─────────────────────────────────────────────────
+# Multi-Agent Supervisor Example
+# ─────────────────────────────────────────────────
+# Demonstrates:
+#   - Supervisor orchestration with LLM routing
+#   - Two sub-agents (RAG + Code) via graphRef
+#   - Parent-scoped sub-agent output directories
+#   - TypedDict state with add_messages reducer
+#   - SQLite checkpointing for conversation memory
+#
+# Run:  uv run forge compile examples/multi_agent/agent.yaml
+#       uv run python multi_agent/main.py "Explain RAG in simple terms"
+#       uv run python multi_agent/main.py "Write a Python fibonacci function"
+
+graph:
+  source_dir: "multi_agent"
+  state_type: typeddict
+  state_schema: "graphs.state.AgentState"
+  state_fields:
+    messages: "List[BaseMessage]"     # add_messages reducer auto-applied
+    next: "str"                        # supervisor routing field
+    context: "dict"                    # shared context between agents
+    question: "str"
+    generation: "str"
+  shared_fields: [messages, context]
+  memory:
+    type: sqlite
+    db_path: ".checkpoints/multi_agent.db"
+
+nodes:
+  supervisor:
+    type: supervisor
+    provider: openai
+    llm: gpt-4o
+    route_field: next
+    system_prompt: "templates/supervisor.prompt"
+    routes_to: [rag_agent, code_agent]
+    description: "Routes user requests to the RAG or Code sub-agent based on intent."
+
+  rag_agent:
+    graphRef: "sub-agents/rag_agent.yaml"
+    description: "Adaptive RAG sub-agent for knowledge-base questions."
+
+  code_agent:
+    graphRef: "sub-agents/code_agent.yaml"
+    description: "Code generation and execution sub-agent."
+
+  post_process:
+    module: "graphs.nodes.post_process"
+    function: "post_process"
+    chains: ["formatter_chain"]
+    description: "Formats and cleans up the final agent response for the user."
+
+chains:
+  formatter_chain:
+    module: "graphs.chains.formatter_chain"
+    runnable: "formatter_chain"
+    provider: openai
+    llm: gpt-4o-mini
+    temperature: 0.0
+    description: "Cleans and formats the final response for display."
+
+edges:
+  - type: standard
+    start: START
+    end: supervisor
+
+  - type: supervisor_route
+    start: supervisor
+    routes_to: [rag_agent, code_agent]
+    end: post_process
+
+  - type: standard
+    start: post_process
+    end: END

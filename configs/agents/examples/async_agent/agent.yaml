@@ -1,0 +1,71 @@
+version: "1.0"
+
+# ─────────────────────────────────────────────────
+# Async Agent
+# ─────────────────────────────────────────────────
+# Demonstrates:
+#   - async_fn: true — generates `async def` node functions
+#   - Mixing async and sync nodes in the same graph
+#   - Async LLM chain calls with await
+#   - Use app.astream() in main.py for async event streaming
+#
+# Run:  uv run forge compile configs/agents/examples/async_agent/agent.yaml
+#       uv run python async_agent/main.py "Summarise the latest AI research trends"
+
+graph:
+  source_dir: "async_agent"
+  state_type: typeddict
+  state_schema: "graphs.state.AsyncAgentState"
+  state_fields:
+    messages: "List[BaseMessage]"
+    query: "str"
+    search_results: "List[str]"
+    summary: "str"
+
+nodes:
+  # Async node — use `await` for concurrent I/O (e.g. HTTP requests, async LLM calls)
+  async_retriever:
+    module: "graphs.nodes.async_retriever"
+    function: "async_retriever"
+    async_fn: true
+    description: "Async document retrieval — concurrently fetches from multiple sources."
+
+  # Async node — await the async chain
+  async_summariser:
+    module: "graphs.nodes.async_summariser"
+    function: "async_summariser"
+    async_fn: true
+    chains: ["summariser_chain"]
+    description: "Async summarisation node — awaits the LLM chain response."
+
+  # Standard sync node — synchronous post-processing is fine to mix in
+  format_output:
+    module: "graphs.nodes.format_output"
+    function: "format_output"
+    description: "Formats final output for display. Synchronous."
+
+chains:
+  summariser_chain:
+    module: "graphs.chains.summariser_chain"
+    runnable: "summariser_chain"
+    provider: anthropic
+    llm: claude-3-5-haiku-20241022
+    temperature: 0.3
+    description: "Async-compatible summarisation chain."
+
+edges:
+  - type: standard
+    start: START
+    end: async_retriever
+
+  - type: standard
+    start: async_retriever
+    end: async_summariser
+
+  - type: standard
+    start: async_summariser
+    end: format_output
+
+  - type: standard
+    start: format_output
+    end: END
