@@ -387,4 +387,4 @@ See [`CONTRIBUTING.md`](https://github.com/cvaws/agentgraph-compiler/blob/main/C
 
 ## 📦 License
 
-Released under the [Apache 2.0 License](https://github.com/cvaws/agentgraph-compiler/blob/main/LICENSE). Version `0.2.4`.
+Released under the [Apache 2.0 License](https://github.com/cvaws/agentgraph-compiler/blob/main/LICENSE). Version `0.2.5`.

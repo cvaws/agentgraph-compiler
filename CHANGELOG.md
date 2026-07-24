@@ -5,6 +5,13 @@ All notable changes to GraphForge are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 Versioning follows [Semantic Versioning](https://semver.org/).
 
+## [0.2.5] — 2026-07-24
+
+### Changed
+- Rebranded project title, documentation, CLI output, module docstrings, and prompt templates from `GraphForge` to `AgentGraph Compiler`.
+
+---
+
 ## [0.2.4] — 2026-07-24
 
 ### Fixed
