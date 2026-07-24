@@ -1,5 +1,5 @@
 """
-Pydantic schema definitions and validation for GraphForge agent YAML files.
+Pydantic schema definitions and validation for AgentGraph Compiler agent YAML files.
 """
 from typing import Dict, List, Any, Optional, Literal
 from pydantic import BaseModel, Field, model_validator

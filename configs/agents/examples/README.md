@@ -1,4 +1,4 @@
-# GraphForge — Example Agents
+# AgentGraph Compiler — Example Agents
 
 Each example is a complete, compilable agent YAML under `configs/agents/examples/`.
 All examples use the same workflow: `forge compile → implement scaffolds → run`.

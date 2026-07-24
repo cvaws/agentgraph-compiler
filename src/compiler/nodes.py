@@ -1,5 +1,5 @@
 """
-Node scaffold generator for GraphForge.
+Node scaffold generator for AgentGraph Compiler.
 
 Generates node function stubs under graphs/nodes/<name>.py.
 Supports sync and async node functions, and delegates supervisor nodes

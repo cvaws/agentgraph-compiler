@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 
 
 def main() -> None:
-    """CLI entry point for GraphForge.
+    """CLI entry point for AgentGraph Compiler.
 
     Usage:
         forge compile <path_to_agent_yaml>
@@ -21,7 +21,7 @@ def main() -> None:
     env_path = Path('.').resolve() / '.env'
     load_dotenv(dotenv_path=env_path, override=True)
 
-    parser = argparse.ArgumentParser(description="GraphForge CLI tool for compiling and managing LangGraph agent topologies.")
+    parser = argparse.ArgumentParser(description="AgentGraph Compiler CLI tool for compiling and managing LangGraph agent topologies.")
     subparsers = parser.add_subparsers(dest="command", help="Available subcommands")
 
     # compile subcommand
@@ -35,7 +35,7 @@ def main() -> None:
     validate_parser.add_argument("path", help="Path to agent YAML file")
 
     # init subcommand
-    init_parser = subparsers.add_parser("init", help="Initialize a blank GraphForge configuration structure.")
+    init_parser = subparsers.add_parser("init", help="Initialize a blank AgentGraph Compiler configuration structure.")
     init_parser.add_argument("directory", nargs="?", default=".", help="Target directory for initialization")
 
     # ingest subcommand
@@ -113,7 +113,7 @@ edges:
     end: END
 ''', encoding="utf-8")
             logger.info(f"Created starter agent.yaml at {agent_yaml}")
-        logger.info("GraphForge initialization complete.")
+        logger.info("AgentGraph Compiler initialization complete.")
 
     elif command == "ingest":
         from .utils import load_global_config
@@ -153,7 +153,7 @@ def main():
     from graphs.graph import app
 
     question = sys.argv[1] if len(sys.argv) > 1 else "Hello!"
-    print(f"\\n[GraphForge] Streaming graph execution for: {question!r}\\n")
+    print(f"\\n[AgentGraph Compiler] Streaming graph execution for: {question!r}\\n")
 
     config = {"configurable": {"thread_id": "thread-1"}}
     input_payload = {"messages": [("user", question)], "question": question}

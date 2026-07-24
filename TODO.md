@@ -1,4 +1,4 @@
-# GraphForge — TODO
+# AgentGraph Compiler — TODO
 
 > Living document tracking outstanding work, bugs, and future features.
 > Priority: 🔴 Critical → 🟡 Important → 🟢 Nice to have

@@ -1,6 +1,6 @@
-# Contributing to GraphForge
+# Contributing to AgentGraph Compiler
 
-Thank you for your interest in contributing to GraphForge! This guide will help you get up and running quickly.
+Thank you for your interest in contributing to AgentGraph Compiler! This guide will help you get up and running quickly.
 
 ---
 
@@ -20,17 +20,17 @@ Thank you for your interest in contributing to GraphForge! This guide will help 
 
 **Prerequisites**: Python 3.10+
 
-**To use GraphForge in your project** (no clone needed):
+**To use AgentGraph Compiler in your project** (no clone needed):
 ```bash
 pip install agentgraph-compiler
 ```
 
-**To contribute / develop GraphForge itself:**
+**To contribute / develop AgentGraph Compiler itself:**
 
 ```bash
 # Clone the repo
 git clone https://github.com/cvaws/agentgraph-compiler.git
-cd GraphForge
+cd agentgraph-compiler
 
 # Install all dependencies (including dev extras)
 uv sync --all-extras
@@ -153,7 +153,7 @@ uv run pytest tests/test_compiler.py::test_compile_graph_with_global_config
 ## Reporting Bugs
 
 Please open an issue on GitHub with:
-- GraphForge version (`uv run forge --version` or check `pyproject.toml`)
+- AgentGraph Compiler version (`uv run forge --version` or check `pyproject.toml`)
 - Python version
 - Your agent YAML spec (redact any secrets)
 - The full error traceback

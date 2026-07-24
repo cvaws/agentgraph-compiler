@@ -1,4 +1,4 @@
-# Publishing GraphForge to PyPI
+# Publishing AgentGraph Compiler to PyPI
 
 > Follow these steps when you're ready to publish a new release to PyPI so developers can `pip install agentgraph-compiler`.
 

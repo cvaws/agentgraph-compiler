@@ -1,5 +1,5 @@
 """
-State schema generator for GraphForge.
+State schema generator for AgentGraph Compiler.
 
 Supports two generation modes:
 - typeddict (default) — LangGraph-native TypedDict with Annotated reducers

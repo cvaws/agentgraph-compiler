@@ -1,8 +1,8 @@
-# GraphForge 🛠️🦜🔗
+# AgentGraph Compiler 🛠️🦜🔗
 
 **Compile structured YAML configurations into production‑grade LangGraph multi‑agent architectures.**
 
-GraphForge eliminates LangGraph boilerplate by letting you declare your agent topology in YAML. Define nodes, chains, tools, edges, sub‑agents, and supervisors — the compiler scaffolds a complete, modular, runnable Python codebase ready for production.
+AgentGraph Compiler eliminates LangGraph boilerplate by letting you declare your agent topology in YAML. Define nodes, chains, tools, edges, sub‑agents, and supervisors — the compiler scaffolds a complete, modular, runnable Python codebase ready for production.
 
 📖 **[Full Developer Wiki →](https://github.com/cvaws/agentgraph-compiler/wiki)** — complete reference for every YAML field, node type, edge type, and generated output.
 
@@ -45,7 +45,7 @@ pip install agentgraph-compiler
 **Option C — Clone for local development**
 ```bash
 git clone https://github.com/cvaws/agentgraph-compiler.git
-cd GraphForge
+cd agentgraph-compiler
 uv sync
 ```
 
@@ -93,7 +93,7 @@ uv run forge compile configs/agents/agent.yaml
 ### 6. Run the Agent
 
 ```bash
-uv run python my_agent/main.py "How do I build multi-agent graphs with GraphForge?"
+uv run python my_agent/main.py "How do I build multi-agent graphs with AgentGraph Compiler?"
 ```
 
 ---
@@ -292,7 +292,7 @@ tools:
 
 ## 📊 Generated Flowchart
 
-GraphForge auto-generates `flowchart.md` for every compiled agent:
+AgentGraph Compiler auto-generates `flowchart.md` for every compiled agent:
 
 ```mermaid
 flowchart TD
@@ -364,7 +364,7 @@ Enable full step-by-step tracing in `.env`:
 ```bash
 LANGCHAIN_TRACING_V2=true
 LANGCHAIN_API_KEY=your_langchain_api_key
-LANGCHAIN_PROJECT=GraphForge-Agents
+LANGCHAIN_PROJECT=AgentGraph-Compiler-Agents
 ```
 
 ---

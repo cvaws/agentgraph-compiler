@@ -27,7 +27,7 @@ Thumbs.db
 *.swp
 *.swo
 
-# Generated GraphForge output directories (add your own source_dirs here)
+# Generated AgentGraph Compiler output directories (add your own source_dirs here)
 my_agent/
 adaptive_rag/
 code_agent/

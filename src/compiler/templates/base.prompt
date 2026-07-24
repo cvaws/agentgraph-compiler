@@ -1,4 +1,4 @@
-# Base prompt for GraphForge agents
+# Base prompt for AgentGraph Compiler agents
 # Use Jinja-like placeholders for dynamic insertion
 
 You are an AI agent tasked with processing the following input:
