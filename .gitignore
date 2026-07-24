@@ -40,3 +40,6 @@ htmlcov/
 # Type checking
 .mypy_cache/
 .ruff_cache/
+
+# Local documentation draft
+WIKI.md
