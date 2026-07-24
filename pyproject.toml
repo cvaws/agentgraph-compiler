@@ -51,7 +51,7 @@ dev = [
 Homepage = "https://github.com/cvaws/agentgraph-compiler"
 Repository = "https://github.com/cvaws/agentgraph-compiler"
 "Bug Tracker" = "https://github.com/cvaws/agentgraph-compiler/issues"
-Documentation = "https://github.com/cvaws/agentgraph-compiler/blob/main/WIKI.md"
+Documentation = "https://github.com/cvaws/agentgraph-compiler/wiki"
 
 [project.scripts]
 forge = "compiler.entrypoint:main"

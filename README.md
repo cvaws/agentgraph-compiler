@@ -4,7 +4,7 @@
 
 GraphForge eliminates LangGraph boilerplate by letting you declare your agent topology in YAML. Define nodes, chains, tools, edges, sub‑agents, and supervisors — the compiler scaffolds a complete, modular, runnable Python codebase ready for production.
 
-📖 **[Full Developer Wiki →](https://github.com/cvaws/agentgraph-compiler/blob/main/WIKI.md)** — complete reference for every YAML field, node type, edge type, and generated output.
+📖 **[Full Developer Wiki →](https://github.com/cvaws/agentgraph-compiler/wiki)** — complete reference for every YAML field, node type, edge type, and generated output.
 
 ---
 
