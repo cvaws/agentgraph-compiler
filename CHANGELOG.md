@@ -5,6 +5,13 @@ All notable changes to GraphForge are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 Versioning follows [Semantic Versioning](https://semver.org/).
 
+## [0.2.4] — 2026-07-24
+
+### Fixed
+- Updated PyPI and repository documentation links to point directly to the live GitHub Wiki page.
+
+---
+
 ## [0.2.3] — 2026-07-24
 
 ### Fixed
